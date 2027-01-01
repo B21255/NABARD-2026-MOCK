@@ -1,0 +1,87 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NABARD Grade A Mock Tests</title>
+<style>
+:root{--bg:#f3f5f2;--card:#fff;--ink:#17212b;--soft:#5b6773;--line:#dde3da}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1613;--card:#18221e;--ink:#e8efe9;--soft:#9fafa5;--line:#2b3a33}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Roboto,Arial,sans-serif}
+.hero{background:linear-gradient(135deg,#0d3b2e,#1d4f80);color:#fff;padding:2.5rem 1rem 2rem}
+.wrap{max-width:64rem;margin:auto}h1{font-size:clamp(1.7rem,7vw,2.8rem);line-height:1.15;margin:0 0 .5rem}.hero p{margin:0;opacity:.85}
+.stats{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}.stats span{background:#ffffff1f;border:1px solid #ffffff33;border-radius:99px;padding:.3rem .9rem;font-size:.9rem}
+nav{position:sticky;top:0;z-index:1;background:var(--bg);border-bottom:1px solid var(--line);padding:.6rem 1rem}
+nav div{display:flex;flex-wrap:wrap;gap:.5rem}nav a{color:var(--ink);text-decoration:none;border:2px solid var(--c);border-radius:99px;padding:.15rem .8rem;font-size:.9rem;font-weight:600}
+main{padding:0 1rem 2rem}section{margin-top:2rem;scroll-margin-top:7rem}
+.head{display:flex;justify-content:space-between;align-items:end;gap:1rem;border-bottom:3px solid var(--c);padding-bottom:.4rem;margin-bottom:1rem}
+.head h2{margin:0;font-size:1.4rem}.head p{margin:0;color:var(--soft);font-size:.9rem}.head>span{color:var(--soft);font-size:.9rem;white-space:nowrap}
+.grid{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fill,minmax(min(17rem,100%),1fr))}
+.test{display:flex;flex-direction:column;gap:.35rem;background:var(--card);color:inherit;text-decoration:none;border:1px solid var(--line);border-left:6px solid var(--c);border-radius:12px;padding:1rem;box-shadow:0 2px 8px #0000000f;transition:transform .15s,box-shadow .15s}
+.test:hover,.test:focus-visible{transform:translateY(-3px);box-shadow:0 8px 20px #00000024}
+.day{align-self:flex-start;background:var(--c);color:#fff;border-radius:6px;padding:0 .5rem;font-size:.78rem;font-weight:700}
+.test b{font-size:1.1rem}.note{color:var(--soft);font-size:.9rem;flex:1}
+.meta{display:flex;justify-content:space-between;font-size:.85rem;border-top:1px solid var(--line);padding-top:.5rem;margin-top:.4rem}.meta em{font-style:normal;font-weight:700}
+footer{text-align:center;color:var(--soft);font-size:.85rem;padding:1.5rem 1rem}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.test{transition:none}}
+h3.group{margin:2.5rem 0 0;font-size:.95rem;color:var(--soft)}
+.empty{border:2px dashed var(--line);border-radius:12px;padding:.8rem 1rem;color:var(--soft);font-size:.9rem}
+section{margin-top:1.5rem}nav{position:static}
+</style></head><body>
+<header class="hero"><div class="wrap"><h1>NABARD Grade A<br>Mock Test Centre</h1><p>Phase 1 subject-wise practice and full-length tests.</p>
+<div class="stats"><span id="count"></span><span>&minus;0.25 negative marking</span></div></div></header>
+<nav><div class="wrap" id="nav"></div></nav>
+<main class="wrap" id="boards"></main>
+<footer>Log in on each test with your name and the test password.</footer>
+<script>
+// New tests appear by themselves: upload a file named  code_Day10_Topic_name.html
+const REPO='b21255/NABARD-2026-MOCK';
+const GROUPS=[
+['Qualifying sections',[
+['reasoning','Reasoning','20 marks in Phase 1','#0f766e'],
+['english','English','30 marks in Phase 1','#be185d'],
+['computer','Computer Knowledge','20 marks in Phase 1','#4338ca'],
+['quant','Quant','20 marks in Phase 1','#b91c1c'],
+['dm','Decision Making','10 marks in Phase 1','#a16207']]],
+['General Awareness (20 marks)',[
+['ga','GA','General awareness','#0369a1'],
+['current','Current Affairs & PIB','News and releases','#c2410c'],
+['schemes','Schemes','Government schemes and missions','#1f7a4d'],
+['budget','Union Budget','Budget 2026-27','#b4540a'],
+['survey','Economic Survey','Survey 2025-26','#6a4c9c'],
+['reports','Important Reports','Reports and indices','#475569']]],
+['ESI and ARD',[
+['esi','ESI','Economic and Social Issues, 40 marks','#7c3aed'],
+['ard','ARD','Agriculture and Rural Development, 40 marks','#1d4f80']]],
+['Full length',[
+['full','Full Length Tests','Phase 1: 200 questions, 200 marks, 120 minutes','#111827']]]];
+const KNOWN=[{"f": "day01-schemes.html", "b": "schemes", "d": "Day 1", "t": "Flagship Schemes", "s": "PM-KISAN, PMFBY and e-NAM", "n": 50, "m": 25}, {"f": "day02-schemes.html", "b": "schemes", "d": "Day 2", "t": "Census and Missions", "s": "Agriculture Census, PM-KMY, PKVY, NMNF, NMSA", "n": 60, "m": 30}, {"f": "day02-extra.html", "b": "schemes", "d": "Day 2 extra", "t": "Scenario Practice", "s": "Apply the Day 2 schemes to situations", "n": 30, "m": 30}, {"f": "day07-budget.html", "b": "budget", "d": "Day 7", "t": "Union Budget 2026-27", "s": "Allocations, deficits and announcements", "n": 50, "m": 30}, {"f": "day08-eco-survey.html", "b": "survey", "d": "Day 8", "t": "Economic Survey 2025-26", "s": "Growth, inflation, farm and social data", "n": 50, "m": 40}, {"f": "day03-ard.html", "b": "ard", "d": "Day 3", "t": "ARD Mock 1", "s": "Agriculture and Rural Development", "n": 200, "m": 75}, {"f": "day04-forestry.html", "b": "ard", "d": "Day 4", "t": "Forestry", "s": "ARD Mock 2", "n": 80, "m": 60}, {"f": "day05-horticulture.html", "b": "ard", "d": "Day 5", "t": "Horticulture", "s": "ARD Mock 3", "n": 100, "m": 60}, {"f": "day06-animal-husbandry.html", "b": "ard", "d": "Day 6", "t": "Animal Husbandry 1", "s": "ARD Mock 4", "n": 100, "m": 60}, {"f": "day07-animal-husbandry.html", "b": "ard", "d": "Day 7", "t": "Animal Husbandry 2", "s": "ARD Mock 5", "n": 100, "m": 60}, {"f": "day08-fisheries.html", "b": "ard", "d": "Day 8", "t": "Fisheries", "s": "ARD Mock 6", "n": 100, "m": 60}, {"f": "day09-ard-200.html", "b": "ard", "d": "Day 9", "t": "ARD 200", "s": "Full-length Agriculture and Rural Development", "n": 200, "m": 75}];
+const CODES=GROUPS.flatMap(g=>g[1].map(b=>b[0]));
+const esc=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const dayNo=t=>+((t.d||'').match(/\d+/)||[999])[0];
+function read(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
+function write(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function render(tests){
+document.getElementById('count').textContent=tests.length+' mock tests';
+document.getElementById('nav').innerHTML=GROUPS.flatMap(g=>g[1]).map(([k,n,,c])=>'<a href="#'+k+'" style="--c:'+c+'">'+n+'</a>').join('');
+document.getElementById('boards').innerHTML=GROUPS.map(([g,boards])=>'<h3 class="group">'+g+'</h3>'+boards.map(([k,name,sub,col])=>{
+const list=tests.filter(t=>t.b===k).sort((a,b)=>dayNo(a)-dayNo(b));
+return '<section id="'+k+'" style="--c:'+col+'"><div class="head"><div><h2>'+name+'</h2><p>'+sub+'</p></div><span>'+list.length+(list.length===1?' test':' tests')+'</span></div>'+
+(list.length?'<div class="grid">'+list.map(t=>'<a class="test" href="'+encodeURI(t.f)+'">'+(t.d?'<span class="day">'+esc(t.d)+'</span>':'')+'<b>'+esc(t.t)+'</b><span class="note">'+esc(t.s||'')+'</span><span class="meta">'+(t.n?t.n+' questions &middot; ':'')+(t.m?t.m+' min':'')+'<em>Start &#8594;</em></span></a>').join('')+'</div>':'<div class="empty">Coming soon</div>')+'</section>'}).join('')).join('')}
+function parseName(f){const p=f.replace(/\.html$/i,'').split('_'),b=p.shift().toLowerCase();
+if(!CODES.includes(b)||!p.length)return null;
+const day=/^day\d+$/i.test(p[0])?'Day '+p.shift().slice(3):'';
+return{f,b,d:day,t:p.join(' ').replace(/-/g,' ')||day}}
+async function details(t,sha){const key='meta-'+sha,old=read(key);if(old)return Object.assign(t,old);
+try{const s=await(await fetch(encodeURI(t.f))).text(),x={},min=s.match(/MIN\s*=\s*(\d+)/),at=s.indexOf('const Q=');
+if(min)x.m=+min[1];
+if(at>=0){const end=s.indexOf(']], MIN=',at)>=0?s.indexOf(']], MIN=',at):s.indexOf(']],MIN=',at)>=0?s.indexOf(']],MIN=',at):s.indexOf(']];',at);
+try{x.n=JSON.parse(s.slice(at+8,end+2)).length}catch(e){}}
+if(x.m){write(key,x);Object.assign(t,x)}}catch(e){}
+return t}
+async function refresh(){let files=null;const c=read('files');
+if(c&&Date.now()-c.at<600000)files=c.files;
+else try{const r=await fetch('https://api.github.com/repos/'+REPO+'/contents/');if(r.ok){files=(await r.json()).map(x=>({name:x.name,sha:x.sha}));write('files',{at:Date.now(),files})}}catch(e){}
+if(!files)files=c&&c.files;if(!files)return;
+const names=files.map(x=>x.name);
+const extra=await Promise.all(files.filter(x=>/\.html$/i.test(x.name)&&!KNOWN.some(k=>k.f===x.name)).map(x=>{const t=parseName(x.name);return t?details(t,x.sha):null}));
+render(KNOWN.filter(k=>names.includes(k.f)).concat(extra.filter(Boolean)))}
+render(KNOWN);refresh();
+</script></body></html>
